@@ -1,0 +1,217 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Global Styling */
+        body {
+            background-color: #f4f4f4;
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: #01508C;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .header img {
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 350px;
+        }
+
+        .sub-header {
+            font-size: 1.8rem;
+            color: rgb(230, 187, 17);
+        }
+
+        .content {
+            padding: 30px;
+            flex: 1;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #01508C;
+            border-bottom: 3px solid #01508C;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+        }
+
+        .result-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .exam-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .exam-date {
+            font-size: 1.2rem;
+            color: green;
+            font-weight: bold;
+        }
+
+        .btn-link {
+            font-size: 1.2rem;
+            color: #01508C;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 5px;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+            background-color: transparent;
+            border: 1px solid transparent;
+            text-align: center;
+        }
+
+        .btn-link:hover {
+            background-color: #ececec;
+            text-decoration: none;
+        }
+
+        .footer {
+            background-color: #01508C;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 1.2rem;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Full-width adjustment */
+        @media (min-width: 768px) {
+            .content {
+                max-width: none;
+                width: 80%;
+                margin: 30px auto;
+                border-radius: 0;
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .header {
+                font-size: 1.5rem;
+                padding: 20px;
+            }
+
+            .sub-header {
+                font-size: 0.9rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .section-header {
+                font-size: 1.3rem;
+                padding-bottom: 10px;
+            }
+
+            .header img {
+                position: static;
+                display: block;
+                margin: 0 auto 10px auto;
+                width: 150px;
+            }
+
+            .footer {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <img src="{% static 'portal/logo.png' %}" alt="Institute Logo">
+        Student Portal
+        <div class="sub-header">Indian Institute of Commerce Lakshya</div>
+    </div>
+
+    <div class="content">
+        <div class="section-header">CHECK RESULTS</div>
+        <div class="result-item">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <div class="exam-title">CA Inter Mega Exam - Nov 2024</div>
+                    <p class="exam-date">Results Announced</p>
+                </div>
+                <a href="{% url 'view_result' %}" class="btn-link">View Result</a>
+            </div>
+        </div>
+
+        <div class="result-item">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <div class="exam-title">Final : May 2024</div>
+                    <p class="exam-date">Announced on 11th July 2024</p>
+                </div>
+                <a href="#" class="btn-link">View Result</a>
+            </div>
+        </div>
+
+        <div class="section-header">DOWNLOAD HALLTICKET</div>
+        <div class="result-item">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <div class="exam-title">CA Inter Mega Exam - Nov 2024</div>
+                    <p class="exam-date">Available</p>
+                </div>
+                <a href="#" class="btn-link">Download Hallticket</a>
+            </div>
+        </div>
+
+        <div class="result-item">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <div class="exam-title">Bcom + ACCA Mega Exam - Nov 2024</div>
+                    <p class="exam-date">Available</p>
+                </div>
+                <a href="#" class="btn-link">Download Hallticket</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Copyright © 2024 All rights reserved with Learnfluence Education Private Limited
+    </div>
+</body>
+
+</html>
+
